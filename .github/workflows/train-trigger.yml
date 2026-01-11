@@ -1,0 +1,16 @@
+name: Dataiku MLOps CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Dataiku retraining pipeline
+        run: |
+          curl -X POST \
+          "http://3.87.241.176:11000/public/api/projects/MLOPS_CICD_DEMO/scenarios/ci_cd_retrain_pipeline/run" \
+          -H "Authorization: Bearer ${{ secrets.DATAIKU_API_KEY }}"
